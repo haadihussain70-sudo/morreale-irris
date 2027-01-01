@@ -1,0 +1,6 @@
+{
+  "name": "Isolvie — Iris & Haute Parfumerie",
+  "description": "A full-screen interactive fragrance stage with a live WebGL2 ray-traced bottle showcasing Isolvie Iris alongside Lattafa, Armani, Shumukh, Frederic Malle, and Le Monde sur Mesure by Morreale Paris.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #5e0b26;
+  --ink-hover: #7d1235;
+  --cream: #f6ead9;
+  --page-bg: #35102b;
+  --hairline: rgba(246, 234, 217, 0.24);
+  --night: 1;
+  --fg: rgb(246, 234, 217);
+  --fg-muted: rgba(246, 234, 217, 0.72);
+  --fg-line: rgba(246, 234, 217, 0.24);
+  --circle-hover: rgba(246, 234, 217, 0.16);
+  --pill-bg: #f6ead9;
+  --pill-fg: #5e0b26;
+  --pill-hover: #fff4e4;
+  --u: min(calc(100vw / 1440), calc(100svh / 900));
+  --flower-sheet: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261230_123555_d93a9b86-8c36-4c06-bda9-9ffa9b3b773b.png&w=2048&q=85");
+}
+
+@media (max-aspect-ratio: 1/1) {
+  :root {
+    --u: min(calc(100vw / 390), calc(100svh / 800));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--page-bg);
+  color: var(--fg);
+  font-family: "DM Sans", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  position: fixed;
+  inset: 0;
+}
+
+.font-display {
+  font-family: "Bodoni Moda", serif;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 11;
+}
+
+.font-body {
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Focus outline per spec: 1.5px outline with 5px offset */
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 1.5px solid var(--fg);
+  outline-offset: 5px;
+}
+
+/* Day and night radial backdrops (site defaults to lush velvet plum night) */
+.stage-bg-day {
+  background: radial-gradient(
+    ellipse 62% 74% at 50% 46%,
+    #f0e9dc 0%,
+    #f0e6da 45%,
+    #f0dad4 82%,
+    #edcfce 100%
+  );
+}
+
+.stage-bg-night {
+  background: radial-gradient(
+    ellipse 58% 76% at 62% 48%,
+    #631c45 0%,
+    #491434 46%,
+    #35102b 100%
+  );
+}
+
+/* Flower cutout sprite positions */
+.flower-sprite {
+  background-image: var(--flower-sheet);
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 18px 40px rgba(24, 4, 16, 0.45));
+}
+
+.flower-right {
+  background-position: 0 0;
+}
+
+.flower-left {
+  background-position: 100% 0;
+}
+
+.flower-curled {
+  background-position: 0 100%;
+}
+
+.flower-flat {
+  background-position: 100% 100%;
+}
+
+/* Nav link animated underline */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 6px;
+  padding-top: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Accordion crisp timing */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.14s ease-out;
+}
+
+.accordion-body[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.1s ease-out;
+}
+
+.accordion-body[data-open="true"] .accordion-inner {
+  opacity: 1;
+}
+
+.accordion-title-text {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-trigger:hover .accordion-title-text {
+  transform: translateX(calc(8 * var(--u)));
+}
+
+.plus-icon-vert {
+  transition: transform 0.12s ease-out, opacity 0.12s ease-out;
+  transform-origin: center;
+}
+
+.accordion-trigger[aria-expanded="true"] .plus-icon-vert {
+  transform: rotate(90deg) scaleY(0);
+  opacity: 0;
+}
+
+/* Bottom control hover motion */
+.next-btn .next-circle {
+  transition: background-color 0.25s ease;
+}
+
+.next-btn:hover .next-circle {
+  background-color: var(--circle-hover);
+}
+
+.next-btn .next-arrow {
+  transition: transform 0.4s cubic-bezier(0.4, 0.04, 0.32, 1);
+}
+
+.next-btn[data-flip="true"] .next-arrow {
+  transform: rotate(180deg);
+}
+
+.turn-btn .turn-icon {
+  transition: transform 0.6s cubic-bezier(0.4, 0.04, 0.32, 1);
+}
+
+.turn-btn:hover .turn-icon {
+  transform: rotate(120deg);
+}
+
+/* Add button pill — adapts crisply between night (cream pill / wine ink) and day (wine pill / cream ink) */
+.pill-action {
+  background-color: var(--pill-bg);
+  color: var(--pill-fg);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  box-shadow: 0 10px 28px rgba(18, 4, 14, 0.28);
+}
+
+.pill-action:hover {
+  background-color: var(--pill-hover);
+}
+
+.pill-action:active {
+  transform: scale(0.985);
+}
+
+/* 3D perspective stage utilities */
+.perspective-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotateX(70deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  from {
+    transform: rotateX(64deg) rotateY(14deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateX(64deg) rotateY(14deg) rotateZ(0deg);
+  }
+}
+
+@keyframes gentleFloat3d {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 12px) rotateY(1.2deg);
+  }
+}
+
+.orbit-ring-a {
+  animation: orbitSlow 28s linear infinite;
+}
+
+.orbit-ring-b {
+  animation: orbitReverse 36s linear infinite;
+}
+
+.float-3d-subtle {
+  animation: gentleFloat3d 7s ease-in-out infinite;
+}
+
+/* Disc glow in Section 4 */
+.dawn-disc {
+  background: linear-gradient(180deg, #f7e9cf 0%, #f3dfc6 45%, #ecc2b8 100%);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring-a,
+  .orbit-ring-b,
+  .float-3d-subtle {
+    animation: none !important;
+  }
+
+  .accordion-body,
+  .accordion-inner,
+  .accordion-title-text,
+  .plus-icon-vert,
+  .next-btn .next-arrow,
+  .turn-btn .turn-icon,
+  .nav-link::after {
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Hairline custom scrollbar inside Cart Drawer & Vault */
+.drawer-scroll {
+  overflow-y: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: pan-y;
+}
+.drawer-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.drawer-scroll::-webkit-scrollbar-thumb {
+  background: rgba(246, 234, 217, 0.25);
+  border-radius: 999px;
+}
